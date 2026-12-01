@@ -130,7 +130,7 @@ export const FeaturesSection: React.FC = () => {
             className="relative rounded-2xl overflow-hidden min-h-[380px] lg:h-full border border-white/10 group"
           >
             <video
-              src="/assets/aistudio/IMG_9405_656dfa0a.MOV"
+              src="./assets/aistudio/IMG_9405_656dfa0a.MOV"
               autoPlay
               loop
               muted

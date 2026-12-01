@@ -17,7 +17,7 @@ export const HeroSection: React.FC = () => {
       <div className="relative h-full w-full rounded-2xl md:rounded-[2rem] overflow-hidden border border-white/10">
         {/* Background Video */}
         <video
-          src="/assets/aistudio/IMG_8997__1__a15b7722.MP4"
+          src="./assets/aistudio/IMG_8997__1__a15b7722.MP4"
           autoPlay
           loop
           muted

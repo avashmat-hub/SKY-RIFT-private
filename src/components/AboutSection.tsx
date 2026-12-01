@@ -77,21 +77,21 @@ export const AboutSection: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 mt-10 sm:mt-12 text-left relative">
             {[
               {
-                src: '/assets/aistudio/GaqgRD6Vqxem44oQ3C4tow2RulYP3-gS0_49YRbmdyVX0F9Lcdl3-gcyazAGCayjmKZRWw9eme5Fmxfvl6w0L1Ld_9fcc4136.jpg',
+                src: './assets/aistudio/GaqgRD6Vqxem44oQ3C4tow2RulYP3-gS0_49YRbmdyVX0F9Lcdl3-gcyazAGCayjmKZRWw9eme5Fmxfvl6w0L1Ld_9fcc4136.jpg',
                 tag: 'ИНТЕРЬЕР I · ЦЕНТРАЛЬНЫЙ ПРОЛЕТ',
                 title: 'Двусветный салон со стеклянным полом 72 мм',
                 meta: 'Высота 6.8 м · Камин из черного колотого сланца',
                 nodeIndex: 0,
               },
               {
-                src: '/assets/aistudio/oww7N_CLnDLMfLvvxdJEs02axHBnLAGKRQPE_2ufwQ_PbfFQQTajtrHvqlOzeHUB5UC7jsNHgl6c8Fwx8ZNdneqp_ffe37b6d.jpg',
+                src: './assets/aistudio/oww7N_CLnDLMfLvvxdJEs02axHBnLAGKRQPE_2ufwQ_PbfFQQTajtrHvqlOzeHUB5UC7jsNHgl6c8Fwx8ZNdneqp_ffe37b6d.jpg',
                 tag: 'ИНТЕРЬЕР II · ПАРЯЩАЯ ПЛАТФОРМА',
                 title: 'Мастер-спальня с «невидимым перекрытием»',
                 meta: 'Вынос остекления -140 см ниже палубы · Гардероб',
                 nodeIndex: 1,
               },
               {
-                src: '/assets/aistudio/5WWyEqXKZd5RT5JNVaQUXS_4pI1uVemnwrt2Cq9sO4yWJ0kUWRiX-CrYqzt7nm9x0Q8CAH2VGW_9jF69Egd0wBKT_cf9e06a4.jpg',
+                src: './assets/aistudio/5WWyEqXKZd5RT5JNVaQUXS_4pI1uVemnwrt2Cq9sO4yWJ0kUWRiX-CrYqzt7nm9x0Q8CAH2VGW_9jF69Egd0wBKT_cf9e06a4.jpg',
                 tag: 'ИНТЕРЬЕР III · СПА-КОНТУР НАД УЩЕЛЬЕМ',
                 title: 'Двусветная термальная зона у водопада',
                 meta: 'Монолитная каменная чаша · Травертин и Nero Marquina',
