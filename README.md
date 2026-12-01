@@ -1,11 +1,22 @@
-<div align="center">
+# SKY RIFT — Горизонт вне радаров
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Сверхсекретная частная резиденция-мост из вороненой конструкционной стали `S460ML`, мореного термокедра и пятислойного бронестекла (`72 мм`), перекинутая над горным ущельем (свободный пролет `68.0 м`, вертикальная лифтовая башня `54.0 м`).
 
-  <h1>Built with AI Studio</h2>
+## Стек технологий
+- **React 19 + TypeScript + Vite**
+- **Tailwind CSS 4**
+- **Motion (`motion/react`)** — скролл-анимации и переходы
+- **Lucide React** — иконки
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## Локальный запуск
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+```bash
+npm install
+npm run dev
+```
 
-</div>
+Сборка для продакшена:
+
+```bash
+npm run build
+```

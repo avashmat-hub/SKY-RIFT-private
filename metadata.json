@@ -1,0 +1,6 @@
+{
+  "name": "SKY RIFT — Горизонт вне радаров",
+  "description": "Сверхсекретная частная резиденция-мост из вороненой конструкционной стали, мореного термокедра и бронестекла, перекинутая над диким горным ущельем.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
