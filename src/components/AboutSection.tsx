@@ -78,6 +78,7 @@ export const AboutSection: React.FC = () => {
             {[
               {
                 src: './assets/aistudio/GaqgRD6Vqxem44oQ3C4tow2RulYP3-gS0_49YRbmdyVX0F9Lcdl3-gcyazAGCayjmKZRWw9eme5Fmxfvl6w0L1Ld_9fcc4136.jpg',
+                fallbackSrc: './public/assets/aistudio/GaqgRD6Vqxem44oQ3C4tow2RulYP3-gS0_49YRbmdyVX0F9Lcdl3-gcyazAGCayjmKZRWw9eme5Fmxfvl6w0L1Ld_9fcc4136.jpg',
                 tag: 'ИНТЕРЬЕР I · ЦЕНТРАЛЬНЫЙ ПРОЛЕТ',
                 title: 'Двусветный салон со стеклянным полом 72 мм',
                 meta: 'Высота 6.8 м · Камин из черного колотого сланца',
@@ -85,6 +86,7 @@ export const AboutSection: React.FC = () => {
               },
               {
                 src: './assets/aistudio/oww7N_CLnDLMfLvvxdJEs02axHBnLAGKRQPE_2ufwQ_PbfFQQTajtrHvqlOzeHUB5UC7jsNHgl6c8Fwx8ZNdneqp_ffe37b6d.jpg',
+                fallbackSrc: './public/assets/aistudio/oww7N_CLnDLMfLvvxdJEs02axHBnLAGKRQPE_2ufwQ_PbfFQQTajtrHvqlOzeHUB5UC7jsNHgl6c8Fwx8ZNdneqp_ffe37b6d.jpg',
                 tag: 'ИНТЕРЬЕР II · ПАРЯЩАЯ ПЛАТФОРМА',
                 title: 'Мастер-спальня с «невидимым перекрытием»',
                 meta: 'Вынос остекления -140 см ниже палубы · Гардероб',
@@ -92,6 +94,7 @@ export const AboutSection: React.FC = () => {
               },
               {
                 src: './assets/aistudio/5WWyEqXKZd5RT5JNVaQUXS_4pI1uVemnwrt2Cq9sO4yWJ0kUWRiX-CrYqzt7nm9x0Q8CAH2VGW_9jF69Egd0wBKT_cf9e06a4.jpg',
+                fallbackSrc: './public/assets/aistudio/5WWyEqXKZd5RT5JNVaQUXS_4pI1uVemnwrt2Cq9sO4yWJ0kUWRiX-CrYqzt7nm9x0Q8CAH2VGW_9jF69Egd0wBKT_cf9e06a4.jpg',
                 tag: 'ИНТЕРЬЕР III · СПА-КОНТУР НАД УЩЕЛЬЕМ',
                 title: 'Двусветная термальная зона у водопада',
                 meta: 'Монолитная каменная чаша · Травертин и Nero Marquina',
@@ -134,6 +137,11 @@ export const AboutSection: React.FC = () => {
                       src={item.src}
                       alt={item.title}
                       referrerPolicy="no-referrer"
+                      onError={(e) => {
+                        if (!e.currentTarget.src.includes('/public/')) {
+                          e.currentTarget.src = item.fallbackSrc;
+                        }
+                      }}
                       className={`w-full h-full object-cover transition-transform duration-700 ${
                         isExpanded ? 'scale-100' : 'group-hover:scale-105'
                       }`}

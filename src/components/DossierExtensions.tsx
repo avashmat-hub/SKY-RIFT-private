@@ -264,6 +264,11 @@ export const DossierExtensions: React.FC = () => {
                       src={activeView.imageUrl}
                       alt={activeView.headline}
                       referrerPolicy="no-referrer"
+                      onError={(e) => {
+                        if (!e.currentTarget.src.includes('/public/')) {
+                          e.currentTarget.src = activeView.fallbackImageUrl;
+                        }
+                      }}
                       className="h-full w-full object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#181818] via-black/30 to-transparent" />

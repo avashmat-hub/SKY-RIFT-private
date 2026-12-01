@@ -17,13 +17,15 @@ export const HeroSection: React.FC = () => {
       <div className="relative h-full w-full rounded-2xl md:rounded-[2rem] overflow-hidden border border-white/10">
         {/* Background Video */}
         <video
-          src="./assets/aistudio/IMG_8997__1__a15b7722.MP4"
           autoPlay
           loop
           muted
           playsInline
           className="absolute inset-0 h-full w-full object-cover"
-        />
+        >
+          <source src="./assets/aistudio/IMG_8997__1__a15b7722.MP4" type="video/mp4" />
+          <source src="./public/assets/aistudio/IMG_8997__1__a15b7722.MP4" type="video/mp4" />
+        </video>
 
         {/* Fractal Noise Overlay */}
         <div className="noise-overlay absolute inset-0 opacity-[0.7] mix-blend-overlay pointer-events-none" />

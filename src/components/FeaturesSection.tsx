@@ -130,13 +130,17 @@ export const FeaturesSection: React.FC = () => {
             className="relative rounded-2xl overflow-hidden min-h-[380px] lg:h-full border border-white/10 group"
           >
             <video
-              src="./assets/aistudio/IMG_9405_656dfa0a.MOV"
               autoPlay
               loop
               muted
               playsInline
               className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-            />
+            >
+              <source src="./assets/aistudio/IMG_9405_656dfa0a.MOV" type="video/quicktime" />
+              <source src="./assets/aistudio/IMG_9405_656dfa0a.MOV" type="video/mp4" />
+              <source src="./public/assets/aistudio/IMG_9405_656dfa0a.MOV" type="video/quicktime" />
+              <source src="./public/assets/aistudio/IMG_9405_656dfa0a.MOV" type="video/mp4" />
+            </video>
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/30" />
 
             <div className="relative z-10 h-full p-6 flex flex-col justify-between">

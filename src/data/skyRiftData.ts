@@ -141,6 +141,7 @@ export interface PerspectiveView {
   blueprintCode: string;
   videoUrl: string;
   imageUrl: string;
+  fallbackImageUrl: string;
   highlights: {
     title: string;
     detail: string;
@@ -162,6 +163,7 @@ export const PERSPECTIVE_VIEWS: PerspectiveView[] = [
     videoUrl:
       'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260405_170732_8a9ccda6-5cff-4628-b164-059c500a2b41.mp4',
     imageUrl: './assets/aistudio/IMG_8475_40235052.JPG',
+    fallbackImageUrl: './public/assets/aistudio/IMG_8475_40235052.JPG',
     highlights: [
       {
         title: 'Двускатная фальцевая кровля и стальной каркас',
@@ -205,6 +207,8 @@ export const PERSPECTIVE_VIEWS: PerspectiveView[] = [
       'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260406_133058_0504132a-0cf3-4450-a370-8ea3b05c95d4.mp4',
     imageUrl:
       './assets/aistudio/5WWyEqXKZd5RT5JNVaQUXS_4pI1uVemnwrt2Cq9sO4yWJ0kUWRiX-CrYqzt7nm9x0Q8CAH2VGW_9jF69Egd0wBKT_cf9e06a4.jpg',
+    fallbackImageUrl:
+      './public/assets/aistudio/5WWyEqXKZd5RT5JNVaQUXS_4pI1uVemnwrt2Cq9sO4yWJ0kUWRiX-CrYqzt7nm9x0Q8CAH2VGW_9jF69Egd0wBKT_cf9e06a4.jpg',
     highlights: [
       {
         title: 'Пятислойный бронетриплекс пола (72 мм)',
@@ -248,6 +252,8 @@ export const PERSPECTIVE_VIEWS: PerspectiveView[] = [
       'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260405_170732_8a9ccda6-5cff-4628-b164-059c500a2b41.mp4',
     imageUrl:
       './assets/aistudio/oww7N_CLnDLMfLvvxdJEs02axHBnLAGKRQPE_2ufwQ_PbfFQQTajtrHvqlOzeHUB5UC7jsNHgl6c8Fwx8ZNdneqp_ffe37b6d.jpg',
+    fallbackImageUrl:
+      './public/assets/aistudio/oww7N_CLnDLMfLvvxdJEs02axHBnLAGKRQPE_2ufwQ_PbfFQQTajtrHvqlOzeHUB5UC7jsNHgl6c8Fwx8ZNdneqp_ffe37b6d.jpg',
     highlights: [
       {
         title: 'Консольное остекление ниже уровня пола',
