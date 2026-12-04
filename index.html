@@ -30,7 +30,13 @@
           : path.endsWith('.html')
           ? path.replace(/[^/]*$/, 'docs/')
           : path + '/docs/';
-        window.location.replace(target + window.location.search + window.location.hash);
+        fetch(target + 'index.html', { method: 'HEAD' })
+          .then(function (res) {
+            if (res.ok) {
+              window.location.replace(target + window.location.search + window.location.hash);
+            }
+          })
+          .catch(function () {});
       };
       window.addEventListener('load', function () {
         setTimeout(function () {
