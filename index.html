@@ -15,16 +15,22 @@
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.tsx" onerror="window.__redirectToDocs && window.__redirectToDocs()"></script>
     <!-- DEV_ROOT_REDIRECT_START -->
     <script>
       window.__redirectToDocs = function () {
         if (window.__docsRedirected) return;
+        if (document.querySelector('script[src*="/@vite/client"]')) return;
         if (window.location.pathname.indexOf('/docs') !== -1) return;
         var root = document.getElementById('root');
         if (root && root.children.length > 0) return;
         window.__docsRedirected = true;
-        window.location.replace('./docs/' + window.location.search + window.location.hash);
+        var path = window.location.pathname;
+        var target = path.endsWith('/')
+          ? path + 'docs/'
+          : path.endsWith('.html')
+          ? path.replace(/[^/]*$/, 'docs/')
+          : path + '/docs/';
+        window.location.replace(target + window.location.search + window.location.hash);
       };
       window.addEventListener('load', function () {
         setTimeout(function () {
@@ -36,6 +42,7 @@
       });
     </script>
     <!-- DEV_ROOT_REDIRECT_END -->
+    <script type="module" src="/src/main.tsx" onerror="window.__redirectToDocs && window.__redirectToDocs()"></script>
   </body>
 </html>
 
