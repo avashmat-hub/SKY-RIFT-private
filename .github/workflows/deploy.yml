@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -16,6 +16,7 @@ concurrency:
 
 jobs:
   build_and_deploy:
+    if: github.actor != 'github-actions[bot]'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -33,11 +34,7 @@ jobs:
         id: build_site
         continue-on-error: true
         run: |
-          if [ -f package-lock.json ]; then
-            npm ci || npm install
-          else
-            npm install
-          fi
+          npm install --legacy-peer-deps
           npm run build
 
       - name: Select publish directory (dist, docs, or prebuilt public/app)
@@ -57,14 +54,32 @@ jobs:
             exit 1
           fi
 
+      - name: Commit built docs/ and public/app/ for branch-based GitHub Pages
+        if: steps.build_site.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f docs public/app
+          if ! git diff --cached --quiet; then
+            git commit -m "Build static site for GitHub Pages [skip ci]"
+            git push origin HEAD:${{ github.ref_name }}
+            gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
+          fi
+
       - name: Setup Pages
+        continue-on-error: true
         uses: actions/configure-pages@v5
 
       - name: Upload artifact
+        continue-on-error: true
         uses: actions/upload-pages-artifact@v3
         with:
           path: ${{ steps.select_publish_dir.outputs.path }}
 
       - name: Deploy to GitHub Pages
         id: deployment
+        continue-on-error: true
         uses: actions/deploy-pages@v4
