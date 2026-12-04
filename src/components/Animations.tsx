@@ -14,12 +14,12 @@ export const WordsPullUp: React.FC<WordsPullUpProps> = ({
   showAsterisk = false,
   style,
 }) => {
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLSpanElement>(null);
   const isInView = useInView(ref, { once: true, margin: '-50px' });
   const words = text.split(' ');
 
   return (
-    <div ref={ref} className={`inline-flex flex-wrap ${className}`} style={style}>
+    <span ref={ref} className={`inline-flex flex-wrap ${className}`} style={style}>
       {words.map((word, i) => {
         const isLast = i === words.length - 1;
         return (
@@ -44,7 +44,7 @@ export const WordsPullUp: React.FC<WordsPullUpProps> = ({
           </span>
         );
       })}
-    </div>
+    </span>
   );
 };
 
@@ -64,7 +64,7 @@ export const WordsPullUpMultiStyle: React.FC<WordsPullUpMultiStyleProps> = ({
   containerClassName = '',
   justify = 'center',
 }) => {
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLSpanElement>(null);
   const isInView = useInView(ref, { once: true, margin: '-50px' });
 
   const allWords: { word: string; className?: string }[] = [];
@@ -78,7 +78,7 @@ export const WordsPullUpMultiStyle: React.FC<WordsPullUpMultiStyleProps> = ({
   });
 
   return (
-    <div
+    <span
       ref={ref}
       className={`inline-flex flex-wrap ${
         justify === 'center' ? 'justify-center' : 'justify-start'
@@ -100,7 +100,7 @@ export const WordsPullUpMultiStyle: React.FC<WordsPullUpMultiStyleProps> = ({
           </motion.span>
         </span>
       ))}
-    </div>
+    </span>
   );
 };
 

@@ -16,6 +16,14 @@ export default defineConfig(() => {
       {
         name: 'copy-unbundled-src-assets',
         apply: 'build',
+        transformIndexHtml(html: string): string {
+          return html
+            .replace(
+              /\s*<!-- DEV_ROOT_REDIRECT_START -->[\s\S]*?<!-- DEV_ROOT_REDIRECT_END -->/g,
+              ''
+            )
+            .replace(/\s+onerror="window\.__redirectToDocs[^"]*"/g, '');
+        },
         closeBundle(error?: Error): void {
           if (error) {
             return;
@@ -26,26 +34,12 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
-          // Also copy compiled bundle with stable filenames into public/compiled
-          // so static root hosting (like GitHub Pages "Deploy from a branch") works directly.
-          const distBundleDir = path.resolve(distDir, 'assets');
-          const publicCompiledDir = path.resolve(__dirname, 'public/compiled');
-          if (fs.existsSync(distBundleDir)) {
-            fs.mkdirSync(publicCompiledDir, {recursive: true});
-            const files = fs.readdirSync(distBundleDir);
-            for (const file of files) {
-              if (file.endsWith('.js')) {
-                fs.copyFileSync(
-                  path.resolve(distBundleDir, file),
-                  path.resolve(publicCompiledDir, 'app.js')
-                );
-              } else if (file.endsWith('.css')) {
-                fs.copyFileSync(
-                  path.resolve(distBundleDir, file),
-                  path.resolve(publicCompiledDir, 'app.css')
-                );
-              }
-            }
+          // Mirror the complete built site into docs/ for GitHub Pages (branch /docs or fallback)
+          const docsDir = path.resolve(__dirname, 'docs');
+          if (fs.existsSync(distDir)) {
+            fs.rmSync(docsDir, {recursive: true, force: true});
+            fs.cpSync(distDir, docsDir, {recursive: true, force: true});
+            fs.writeFileSync(path.resolve(docsDir, '.nojekyll'), '');
           }
         },
       },

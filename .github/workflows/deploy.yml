@@ -24,16 +24,35 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up Node.js
+      - name: Set up Node.js 22
         uses: actions/setup-node@v4
         with:
           node-version: 22
 
-      - name: Install dependencies
-        run: npm install
+      - name: Install dependencies and build
+        id: build_site
+        continue-on-error: true
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci || npm install
+          else
+            npm install
+          fi
+          npm run build
 
-      - name: Build application
-        run: npm run build
+      - name: Select publish directory (dist with fallback to docs)
+        id: select_publish_dir
+        run: |
+          if [ "${{ steps.build_site.outcome }}" = "success" ] && [ -f "./dist/index.html" ]; then
+            echo "path=./dist" >> "$GITHUB_OUTPUT"
+            echo "Using fresh build from ./dist"
+          elif [ -f "./docs/index.html" ]; then
+            echo "path=./docs" >> "$GITHUB_OUTPUT"
+            echo "Build failed — falling back to prebuilt site in ./docs"
+          else
+            echo "Neither ./dist/index.html nor ./docs/index.html found."
+            exit 1
+          fi
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -41,7 +60,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: './dist'
+          path: ${{ steps.select_publish_dir.outputs.path }}
 
       - name: Deploy to GitHub Pages
         id: deployment

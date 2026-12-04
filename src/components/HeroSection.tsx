@@ -74,10 +74,15 @@ export const HeroSection: React.FC = () => {
                 <span>STEALTH LEVEL 5</span>
               </div>
               <h1
-                className="text-[22vw] sm:text-[20vw] md:text-[18vw] lg:text-[13.5vw] xl:text-[13vw] 2xl:text-[13.5vw] font-medium leading-[0.85] tracking-[-0.07em] select-none"
+                className="font-medium leading-[0.88] tracking-[-0.04em] select-none"
                 style={{ color: '#E1E0CC' }}
               >
-                <WordsPullUp text="SkyRift" showAsterisk={true} />
+                <span className="block text-[14vw] sm:text-[12vw] md:text-[10vw] lg:text-[8.5vw] xl:text-[8vw] leading-[0.86] tracking-[-0.06em]">
+                  <WordsPullUp text="SKY RIFT" showAsterisk={true} />
+                </span>
+                <span className="block mt-2 sm:mt-3 text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl font-light tracking-tight text-primary/60 leading-[1.15]">
+                  <WordsPullUp text="Горизонт вне радаров" />
+                </span>
               </h1>
             </div>
 
@@ -107,7 +112,7 @@ export const HeroSection: React.FC = () => {
                   delay: 0.7,
                   ease: [0.16, 1, 0.3, 1],
                 }}
-                className="w-full max-w-md flex items-center justify-start"
+                className="w-full max-w-md flex items-end justify-between gap-4"
               >
                 <a
                   href="#about"
@@ -117,6 +122,24 @@ export const HeroSection: React.FC = () => {
                   <span className="bg-black rounded-full w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center transition-transform duration-200 group-hover:scale-110">
                     <ArrowRight className="w-4 h-4 text-[#E1E0CC]" />
                   </span>
+                </a>
+
+                <a
+                  href="#"
+                  aria-label="SKY RIFT"
+                  className="block rounded-xl overflow-hidden bg-[#141414]/90 border border-white/10 shadow-lg opacity-50 transition-all duration-200 hover:scale-105 hover:opacity-80 shrink-0"
+                >
+                  <img
+                    src="./assets/aistudio/logo_850b0020.PNG"
+                    alt="SKY RIFT Logo"
+                    referrerPolicy="no-referrer"
+                    onError={(e) => {
+                      if (!e.currentTarget.src.includes('/public/')) {
+                        e.currentTarget.src = './public/assets/aistudio/logo_850b0020.PNG';
+                      }
+                    }}
+                    className="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 object-contain"
+                  />
                 </a>
               </motion.div>
             </div>
