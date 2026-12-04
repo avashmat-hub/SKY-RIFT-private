@@ -22,7 +22,7 @@ export default defineConfig(() => {
               /\s*<!-- DEV_ROOT_REDIRECT_START -->[\s\S]*?<!-- DEV_ROOT_REDIRECT_END -->/g,
               ''
             )
-            .replace(/\s+onerror="window\.__redirectToDocs[^"]*"/g, '');
+            .replace(/\s+onerror="window\.__bootStaticSite[^"]*"/g, '');
         },
         closeBundle(error?: Error): void {
           if (error) {
@@ -34,12 +34,36 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
-          // Mirror the complete built site into docs/ for GitHub Pages (branch /docs or fallback)
+          // Remove any copied public/app folder from dist/ before mirroring to docs/
+          const distRedundantApp = path.resolve(distDir, 'app');
+          if (fs.existsSync(distRedundantApp)) {
+            fs.rmSync(distRedundantApp, {recursive: true, force: true});
+          }
+          // Mirror the complete built site into docs/ for GitHub Pages (/docs)
           const docsDir = path.resolve(__dirname, 'docs');
           if (fs.existsSync(distDir)) {
             fs.rmSync(docsDir, {recursive: true, force: true});
             fs.cpSync(distDir, docsDir, {recursive: true, force: true});
             fs.writeFileSync(path.resolve(docsDir, '.nojekyll'), '');
+          }
+          // Also copy compiled JS/CSS into public/app/ because AI Studio always syncs public/ to GitHub
+          const distBundleDir = path.resolve(distDir, 'assets');
+          const publicAppDir = path.resolve(__dirname, 'public/app');
+          if (fs.existsSync(distBundleDir)) {
+            fs.mkdirSync(publicAppDir, {recursive: true});
+            for (const file of fs.readdirSync(distBundleDir)) {
+              if (file.endsWith('.js')) {
+                fs.copyFileSync(
+                  path.resolve(distBundleDir, file),
+                  path.resolve(publicAppDir, 'app.js')
+                );
+              } else if (file.endsWith('.css')) {
+                fs.copyFileSync(
+                  path.resolve(distBundleDir, file),
+                  path.resolve(publicAppDir, 'app.css')
+                );
+              }
+            }
           }
         },
       },

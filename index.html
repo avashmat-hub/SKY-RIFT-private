@@ -17,38 +17,53 @@
     <div id="root"></div>
     <!-- DEV_ROOT_REDIRECT_START -->
     <script>
-      window.__redirectToDocs = function () {
-        if (window.__docsRedirected) return;
+      (function () {
         if (document.querySelector('script[src*="/@vite/client"]')) return;
-        if (window.location.pathname.indexOf('/docs') !== -1) return;
-        var root = document.getElementById('root');
-        if (root && root.children.length > 0) return;
-        window.__docsRedirected = true;
-        var path = window.location.pathname;
-        var target = path.endsWith('/')
-          ? path + 'docs/'
-          : path.endsWith('.html')
-          ? path.replace(/[^/]*$/, 'docs/')
-          : path + '/docs/';
-        fetch(target + 'index.html', { method: 'HEAD' })
-          .then(function (res) {
-            if (res.ok) {
-              window.location.replace(target + window.location.search + window.location.hash);
-            }
-          })
-          .catch(function () {});
-      };
-      window.addEventListener('load', function () {
-        setTimeout(function () {
+
+        window.__bootStaticSite = function () {
+          if (window.__staticBooted) return;
           var root = document.getElementById('root');
-          if (root && root.children.length === 0) {
-            window.__redirectToDocs();
-          }
-        }, 1200);
-      });
+          if (root && root.children.length > 0) return;
+          window.__staticBooted = true;
+
+          var link = document.createElement('link');
+          link.rel = 'stylesheet';
+          link.href = './public/app/app.css';
+          document.head.appendChild(link);
+
+          var script = document.createElement('script');
+          script.type = 'module';
+          script.src = './public/app/app.js';
+          script.onerror = function () {
+            var path = window.location.pathname;
+            var target = path.endsWith('/')
+              ? path + 'docs/'
+              : path.endsWith('.html')
+              ? path.replace(/[^/]*$/, 'docs/')
+              : path + '/docs/';
+            fetch(target + 'index.html', { method: 'HEAD' })
+              .then(function (res) {
+                if (res.ok) {
+                  window.location.replace(target + window.location.search + window.location.hash);
+                }
+              })
+              .catch(function () {});
+          };
+          document.body.appendChild(script);
+        };
+
+        window.addEventListener('load', function () {
+          setTimeout(function () {
+            var root = document.getElementById('root');
+            if (root && root.children.length === 0) {
+              window.__bootStaticSite();
+            }
+          }, 300);
+        });
+      })();
     </script>
     <!-- DEV_ROOT_REDIRECT_END -->
-    <script type="module" src="/src/main.tsx" onerror="window.__redirectToDocs && window.__redirectToDocs()"></script>
+    <script type="module" src="/src/main.tsx" onerror="window.__bootStaticSite && window.__bootStaticSite()"></script>
   </body>
 </html>
 

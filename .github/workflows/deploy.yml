@@ -40,7 +40,7 @@ jobs:
           fi
           npm run build
 
-      - name: Select publish directory (dist with fallback to docs)
+      - name: Select publish directory (dist, docs, or prebuilt public/app)
         id: select_publish_dir
         run: |
           if [ "${{ steps.build_site.outcome }}" = "success" ] && [ -f "./dist/index.html" ]; then
@@ -48,9 +48,12 @@ jobs:
             echo "Using fresh build from ./dist"
           elif [ -f "./docs/index.html" ]; then
             echo "path=./docs" >> "$GITHUB_OUTPUT"
-            echo "Build failed — falling back to prebuilt site in ./docs"
+            echo "Using prebuilt site from ./docs"
+          elif [ -f "./public/app/app.js" ]; then
+            echo "path=." >> "$GITHUB_OUTPUT"
+            echo "Using prebuilt static bundle from ./public/app"
           else
-            echo "Neither ./dist/index.html nor ./docs/index.html found."
+            echo "No built site artifact found."
             exit 1
           fi
 
